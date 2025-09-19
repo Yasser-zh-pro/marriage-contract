@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقد الزواج</title>
+    <link rel="icon" type="image/x-icon" href="/static/favicon.ico">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <style>
+        /* ----- متغيرات سريعة ----- */
+        :root{
+            /* لون مستطيل "عقد زواجنا" — وردي فاتح، أغمق قليلاً من خلفية الموقع */
+            --contract-bar-bg: #ffffffff; /* إذا أردت تغييره يدوياً غيّر هذه القيمة */
+        }
+
+        /* منع انزياح أفقي وتحسين اللمس */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            touch-action: pan-y;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+        }
+        .arabic-text {
+            font-family: 'Amiri', serif;
+        }
+        .heart-animation {
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .ornament {
+            position: relative;
+        }
+        .ornament::before,
+        .ornament::after {
+            content: "";
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23d1d5db'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E");
+            background-size: contain;
+            opacity: 0.3;
+        }
+        .ornament::before {
+            top: -20px;
+            left: -20px;
+        }
+        .ornament::after {
+            bottom: -20px;
+            right: -20px;
+            transform: rotate(180deg);
+        }
+
+        /* الخلفية الرومانسية قابلة للتمرير (لا تستخدم fixed لتفادي مشاكل الهواتف واختفاء الخلفية) */
+        .romantic-bg {
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: scroll;
+        }
+
+        /* ستايل زر تحميل العقد المحسّن */
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            padding: .65rem 1rem;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, #fff1f5, #ffe4ec);
+            color: #9b1235; /* نص وردي غامق */
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(155, 18, 53, 0.12);
+            border: 1px solid rgba(155,18,53,0.08);
+            transition: transform .16s ease, box-shadow .16s ease, opacity .12s ease;
+            text-decoration: none;
+        }
+        .download-btn:focus {
+            outline: 3px solid rgba(249, 168, 212, 0.25);
+            outline-offset: 2px;
+        }
+        .download-btn:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 28px rgba(155,18,53,0.14);
+        }
+        .download-btn .icon {
+            width: 1.1rem;
+            height: 1.1rem;
+        }
+
+        /* عناصر سريعة التحريك لتفعيل GPU */
+        .will-change-accelerate {
+            transform: translateZ(0);
+            will-change: transform, opacity;
+        }
+
+        /* تخفيف الظلال الثقيلة بشكل عام لتحسين الأداء أثناء التمرير */
+        .shadow-lite {
+            box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+        }
+
+        /* تحسين للموبايل */
+        @media (max-width: 640px) {
+            .romantic-bg { background-size: 150% 150%; }
+            header h1 { font-size: 1.75rem; }
+            .download-btn { padding: .5rem .9rem; font-size: .95rem; }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 to-red-50 min-h-screen romantic-bg">
+    <!-- Header -->
+    <header class="py-8 text-center relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-white/80 to-transparent z-0"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            <!-- لم يتم نقل "عقد زواجنا" إلى هنا — هذا الهيدر كما في الأصل -->
+            <h1 class="text-4xl md:text-5xl font-bold text-gray-800 mb-2">عقد الزواج</h1>
+            <p class="text-xl text-gray-600 arabic-text">باسم الله الرحمن الرحيم</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8 max-w-4xl">
+        <!-- Couple Names Section -->
+        <section class="mb-12 text-center" data-aos="fade-up">
+            <div class="bg-white rounded-2xl shadow-lg p-8 ornament shadow-lite">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 arabic-text">العقد بين</h2>
+
+                <div class="flex flex-col md:flex-row justify-center items-center mb-8 space-y-6 md:space-y-0">
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 arabic-text">ياسر</h3>
+                        <p class="text-gray-600">العريس</p>
+                    </div>
+
+                    <div class="text-pink-500 mx-4 md:mx-8 my-4 md:my-0">
+                        <i data-feather="heart" class="w-16 h-16 heart-animation"></i>
+                    </div>
+
+                    <div class="text-center">
+                        <h3 class="text-2xl font-bold text-gray-800 arabic-text">عائشة</h3>
+                        <p class="text-gray-600">العروس</p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <p class="text-lg text-gray-700 arabic-text leading-relaxed">
+                        الحمد لله على فضله ونعمه نعقد اليوم هذا الزواج المبارك بين العريس والعروس لينشأ بينهما بيت قائم على المحبة والمودة والرحمة بإذن الله تعالى سائلاً الله أن يبارك حياتهما ويجمع بينهما في خير
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contract Details -->
+        <section class="mb-12" data-aos="fade-up" data-aos-delay="100">
+            <div class="bg-white rounded-2xl shadow-lg p-8 shadow-lite">
+                <h2 class="text-3xl font-bold text-center text-gray-800 mb-8 arabic-text">الشروط</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="border-r-2 border-pink-200 pr-6">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 arabic-text flex items-center">
+                            <i data-feather="book-open" class="ml-2 text-pink-500"></i>
+                            شروط العريس
+                        </h3>
+                        <ul class="space-y-3 text-gray-700 arabic-text">
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>تجيبي ليا بنووتة زيينة بحالك</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>تعطيني بووسة كل نهار</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>نتفرجو فلم Netflix كل سيمانة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>نطيبو أنا وياك ونتعلمو أنا وياك</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>عمرك تلبسي حاجة قلتلك ما تلبسيهاش</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4 arabic-text flex items-center">
+                            <i data-feather="book-open" class="ml-2 text-pink-500"></i>
+                            شروط العروس
+                        </h3>
+                        <ul class="space-y-3 text-gray-700 arabic-text">
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>نخرجو فالليل 4 مرات فالسيمانة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>كل 3 أشهر ناخدو عطلة نروحو فيها لدولة جديدة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>الحاجة اللي نقولها لك ديرها</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>كي تكون فيا هاديك، خاصك تعاملني كيف الأميرة</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i data-feather="check-circle" class="ml-2 mt-1 text-green-500"></i>
+                                <span>نعيشو ذكرياتنا أنا وياك وعمرنا نساوهم</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4 arabic-text flex items-center justify-center">
+                        <i data-feather="gift" class="ml-2 text-pink-500"></i>
+                        الوعود والالتزامات المشتركة
+                    </h3>
+                    <ul class="space-y-3 text-gray-700 arabic-text grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>الحب والوفاء مدى الحياة</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>نتعاونو فكلش ونوقفو مع بعضنا</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>الصبر و التضحية على جال الحب اللي بيناتنا</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>منقلقوش بعضنا ونحلو المشاكل ديالنا بجوج</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>حتا واحد فينا ما يخون لاخر</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i data-feather="heart" class="ml-2 mt-1 text-pink-500"></i>
+                            <span>نتشاورو أنا وياك فالقرارات المهمة</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Message Section -->
+        <section data-aos="fade-up" data-aos-delay="300">
+            <div class="bg-white rounded-2xl shadow-lg p-8 text-center shadow-lite">
+                <h2 class="text-3xl font-bold text-gray-800 mb-6 arabic-text">كلمة العريس والعروس</h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-pink-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 arabic-text">كلمة العريس</h3>
+                        <p class="text-gray-700 arabic-text leading-relaxed">
+                         كنواعدك عمريييي بلي ديما نكون معاك ونكون السند ديالك وديما تلقايني جنبك، كنتمنى نعيشو أنا وياك ونكملو حياتنا ونحققو أحلامنا بجوج 😭💗
+                        </p>
+                    </div>
+
+                    <div class="bg-pink-50 rounded-xl p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-3 arabic-text">كلمة العروس</h3>
+                        <p class="text-gray-700 arabic-text leading-relaxed">
+                         نبغييييك بزاااف والله نموت عليييك ومش حنبغي وحداخر من غيرك خطراش نبغييك ونتا أكثر واحد بغيتو حتا لذي الدرجة 😭♾️🫂💗
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <div class="flex justify-center mb-4">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-400 to-red-500 flex items-center justify-center">
+                            <i data-feather="heart" class="text-white w-8 h-8"></i>
+                        </div>
+                    </div>
+                    <p class="text-lg text-gray-700 arabic-text leading-relaxed">
+                        "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِي ذَٰلِكَ لَآيَاتٍ لِّقَوْمٍ يَتَفَكَّرُونَ"
+                    </p>
+                    <p class="text-gray-600 mt-2">(سورة الروم: 21)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- قسم "عقد زواجنا" النهائي (الشريط العلوي باللون الوردى الفاتح المُعدّل) -->
+        <section id="wedding-contract" class="py-12" data-aos="fade-up" data-aos-delay="200">
+            <div class="bg-white rounded-xl shadow-xl overflow-hidden shadow-lite">
+                <!-- الشريط العلوي الأصلي - لون وردي فاتح أغمق قليلاً من الخلفية -->
+                <div class="text-black py-6 px-8 text-center" style="background-color: var(--contract-bar-bg);">
+                    <img src="https://huggingface.co/spaces/yassernv2/akdzawaj/resolve/main/images/1000070344.jpg" alt="عقد زواجنا" class="mx-auto h-32 object-contain">
+                </div>
+
+                <div class="p-8">
+                    <p class="text-lg mb-6 text-gray-700 leading-relaxed">
+                     بسم الله الرحمن الرحيم
+                    </p>
+                    <p class="text-lg mb-6 text-gray-700 leading-relaxed">
+                     نحنُ الموقّعين أدناه نُقِر ونشهد بأننا قد ارتبطنا برباط الزواج وفقاً لتعاليم ديننا الحنيف وبما جرت عليه عاداتنا وتقاليدنا
+                    </p>
+
+                    <div class="border-t-2 border-b-2 border-rose-100 py-6 my-6">
+                        <div class="flex items-center mb-4">
+                            <i data-feather="user" class="w-6 h-6 text-rose-500 icon-gap ml-2"></i>
+                            <span class="font-bold">العريس:</span>
+                            <span class="mr-2">ياسر</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i data-feather="user" class="w-6 h-6 text-rose-500 icon-gap ml-2"></i>
+                            <span class="font-bold">العروس:</span>
+                            <span class="mr-2">عائشة</span>
+                        </div>
+                    </div>
+
+                    <p class="text-lg mb-6 text-gray-700 leading-relaxed">
+                        نتعهد أمام الله سبحانه وتعالى بأن نكون زوجين صالحين، نعيش في مودة ورحمة، ونحترم بعضنا البعض في السراء والضراء.
+                    </p>
+                    <p class="text-lg mb-6 text-gray-700 leading-relaxed">
+                        نعد بأن نبني منزلًا يسوده الحب والتفاهم، ونربي أطفالنا على القيم والأخلاق الحميدة.
+                    </p>
+
+                    <div class="flex flex-wrap justify-between mt-12">
+                        <div class="mb-6 md:mb-0">
+                            <div class="mb-2">
+                                <img src="https://huggingface.co/spaces/yassernv2/akdzawaj/resolve/main/images/1000070363.png" alt="توقيع العريس" class="h-16 object-contain">
+                            </div>
+                            <div class="border-t-2 border-rose-400 pt-4">
+                                <p class="font-bold text-rose-600">توقيع العريس</p>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="mb-2">
+                                <img src="https://huggingface.co/spaces/yassernv2/akdzawaj/resolve/main/images/1000070361.jpg" alt="توقيع العروس" class="h-16 object-contain">
+                            </div>
+                            <div class="border-t-2 border-rose-400 pt-4">
+                                <p class="font-bold text-rose-600">توقيع العروس</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12 text-center">
+                        <!-- زر تحميل صورة العقد المحسّن -->
+                        <!-- غيّر href إلى مسار صورتك المحلي، مثال: /static/contract.png -->
+                        <a id="download-contract" href="i-love-you.png" download class="download-btn will-change-accelerate" aria-label="تحميل صورة العقد">
+                            <span>تحميل</span>
+                            <i data-feather="download" class="icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            // تعطيل AOS على الشاشات الصغيرة لتقليل الحمل وتحسين الانسيابية
+            disable: function() {
+                return window.innerWidth < 640;
+            }
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
